@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>💌 Tengo una pregunta…</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PREGUNTA -->
+  <div class="card" id="question">
+    <h1>💖 Tengo una pregunta importante 💖</h1>
+    <p>¿Quieres ser mi San Valentín?</p>
+    <button class="yes" onclick="checkAccess()">Sí 💕</button>
+  </div>
+
+  <!-- BLOQUEO -->
+  <div class="card hidden" id="locked">
+    <h1>🔒 Página bloqueada</h1>
+    <p>Esta página se desbloquea el</p>
+    <h3>sábado a las 9:10 hrs ⏰</h3>
+    <p>Un poquito de paciencia 💌</p>
+  </div>
+
+  <!-- CONTENIDO FINAL -->
+  <div class="card hidden" id="unlocked">
+    <h1>💘 Feliz San Valentín 💘</h1>
+    <p>Sabía que dirías que sí 🥰</p>
+    <p>Te amo mucho 💖</p>
+  </div>
+
+  <script>
+    function checkAccess() {
+      document.getElementById("question").classList.add("hidden");
+
+      // 👉 CAMBIA ESTA FECHA
+      // Año, Mes (0 = enero), Día, Hora, Minuto
+      const unlockDate = new Date(2026, 1, 14, 9, 10); 
+      const now = new Date();
+
+      if (now >= unlockDate) {
+        document.getElementById("unlocked").classList.remove("hidden");
+      } else {
+        document.getElementById("locked").classList.remove("hidden");
+      }
+    }
+  </script>
+
+</body>
+</html>
